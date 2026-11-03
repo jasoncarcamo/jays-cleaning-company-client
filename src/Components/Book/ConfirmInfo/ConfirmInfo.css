@@ -1,154 +1,302 @@
-#confirm-info-section{
-    padding-left: 0 !important;
-    max-width: 100% !important;
+
+/* =========================================
+   JAY'S CLEANING COMPANY
+   CONFIRM CONTACT INFORMATION
+========================================= */
+
+#confirm-info-section {
+    width: 100%;
+    color: #111111;
+    font-family: "DM Sans", Arial, sans-serif;
 }
 
-.confirm-info-section-first-btn{
+#confirm-info-section *,
+#confirm-info-section *::before,
+#confirm-info-section *::after {
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+.confirm-info-header {
+    margin-bottom: 32px;
+}
+
+.confirm-info-eyebrow {
     display: block;
-    padding: .4em 2em;
-    position: relative;
-    top: 1em;
-    left: 2em;
-    height: 2em;
-    font-size: 1em;
-    background-color: skyblue;
-    border: none;
-    color: white;
+    margin-bottom: 12px;
+    color: #975768;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
 }
 
-#confirm-info-section section{
-    max-width: 100% !important;
+#confirm-info-title {
+    margin: 0 0 12px;
+    color: #111111;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.25;
 }
 
-#confirm-info-section h3{
-    font-size: 2.2em;
-    text-align: center;
-    margin-bottom: -.3em;
+.confirm-info-header > p {
+    max-width: 580px;
+    margin: 0;
+    color: #6b6262;
+    font-size: 0.9rem;
+    line-height: 1.8;
 }
 
-#confirm-info-section p {
-    font-size: .9em;
-    text-align: center;
-    margin-bottom: 3em;
+/* FORM */
+
+#confirm-info-form {
+    width: 100%;
+    margin: 0;
 }
 
-#confirm-info-form{
+#confirm-info-fieldset {
+    min-width: 0;
     margin: 0;
     padding: 0;
+    border: 0;
 }
 
-#confirm-info-fieldset{
+.confirm-info-legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.confirm-info-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 22px;
+}
+
+.confirm-info-field {
     display: flex;
-    justify-content: space-evenly;
     flex-direction: column;
-    margin: 0;
-    padding: 0;
-    border: none;
+    min-width: 0;
 }
 
-#confirm-info-fieldset div{
-    display: flex;
-    width: 12em;
-    flex-direction: column;
-    margin: 1.75em auto;
+.confirm-info-field--full {
+    grid-column: 1 / -1;
 }
 
-#confirm-info-fieldset input{
+.confirm-info-field label {
+    margin-bottom: 10px;
+    color: #222222;
+    font-size: 0.83rem;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.confirm-info-field label span {
+    color: #a45f70;
+}
+
+/* INPUTS */
+
+#confirm-info-section input,
+#confirm-info-section textarea {
     display: block;
-    height: 3em;
-    margin: 0 auto !important;
-    padding-left: 1.5em;
-    border-top: none;
-    border-right: none;
-    border-bottom: .05em solid black;
-    border-left: none;
-    transition: border .2s ease;
+    width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid #ded6d6;
+    border-radius: 8px;
+    color: #111111;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.5;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-#confirm-info-fieldset input:hover{
-    border-bottom: .3em solid black;
+#confirm-info-section input {
+    min-height: 52px;
 }
 
-#confirm-info-fieldset input:focus{
-    border-bottom: .3em solid black;
+#confirm-info-section textarea {
+    min-height: 140px;
+    resize: vertical;
 }
 
-#confirm-info-fieldset span{
-    width: 12em;
-    margin: 0 auto;
+#confirm-info-section input::placeholder,
+#confirm-info-section textarea::placeholder {
+    color: #968b8b;
+    font-weight: 400;
 }
 
-#confirm-info-message{
-    min-width: 90%;
-    min-height: 10em;
-    margin-top: 1em;
+#confirm-info-section input:hover,
+#confirm-info-section textarea:hover {
+    border-color: #c4a9a9;
+}
+
+#confirm-info-section input:focus,
+#confirm-info-section textarea:focus {
+    border-color: #b35f75;
     outline: none;
-    padding: 1em 0 0 1em;
+    box-shadow: 0 0 0 3px rgba(246, 206, 206, 0.45);
 }
 
-.next-btn{
-    display: none;
-    width: 9.5em;
-    height: 3.5em;
-    margin: 0 auto;
+#confirm-info-section input[aria-invalid="true"],
+#confirm-info-section textarea[aria-invalid="true"] {
+    border-color: #b54755;
 }
 
-@media screen and (max-width: 1300px){
-    #confirm-info-section{
-        padding: 0 0 !important;
+/* ERROR AND HELPER TEXT */
+
+.confirm-info-error {
+    display: block;
+    margin-top: 8px;
+    color: #a13243;
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.confirm-info-field-hint {
+    display: block;
+    margin-top: 9px;
+    color: #827777;
+    font-size: 0.76rem;
+    line-height: 1.6;
+}
+
+/* BUTTONS */
+
+.confirm-info-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #eee4e4;
+}
+
+#confirm-info-section .confirm-info-back-btn,
+#confirm-info-section .confirm-info-next-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 13px 24px;
+    border-radius: 8px;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+#confirm-info-section .confirm-info-back-btn {
+    background: #ffffff;
+    border: 1px solid #d8cccc;
+    color: #111111;
+}
+
+#confirm-info-section .confirm-info-back-btn:hover {
+    background: #fff1f1;
+    border-color: #e9baba;
+}
+
+#confirm-info-section .confirm-info-next-btn {
+    background: #111111;
+    border: 1px solid #111111;
+    color: #ffffff;
+}
+
+#confirm-info-section .confirm-info-next-btn:hover {
+    background: #333333;
+    transform: translateY(-2px);
+}
+
+#confirm-info-section .confirm-info-next-btn span,
+#confirm-info-section .confirm-info-back-btn span {
+    font-size: 1.1rem;
+}
+
+/* ACCESSIBILITY */
+
+#confirm-info-section button:focus-visible {
+    outline: 3px solid #b35f75;
+    outline-offset: 3px;
+}
+
+/* TABLET */
+
+@media screen and (max-width: 768px) {
+    .confirm-info-header {
+        margin-bottom: 28px;
     }
-    
-    #confirm-info-section h3{
-        font-size: 2.2em;
-        margin-bottom: -.3em;
+
+    .confirm-info-form-grid {
+        gap: 22px 18px;
     }
-    
-    #confirm-info-section p {
-        font-size: .95em;
-        margin-bottom: 2em;
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 600px) {
+    #confirm-info-title {
+        font-size: 1.8rem;
     }
-    
-    #confirm-info-form{
-        margin: 0;
-        padding: 0;
+
+    .confirm-info-header > p {
+        font-size: 0.85rem;
     }
-    
-    #confirm-info-fieldset{
-        display: flex;
-        justify-content: space-evenly;
-        margin: 0;
-        padding: 0;
-        border: none;
+
+    .confirm-info-form-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
     }
-    
-    #confirm-info-fieldset div{
-        display: flex;
-        flex-direction: column;
-        margin: 1.5em auto;
-        padding: 0;
+
+    .confirm-info-field--full {
+        grid-column: auto;
+    }
+
+    #confirm-info-section input,
+    #confirm-info-section textarea {
+        font-size: 16px;
+    }
+
+    .confirm-info-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    #confirm-info-section .confirm-info-back-btn,
+    #confirm-info-section .confirm-info-next-btn {
         width: 100%;
     }
+}
 
-    #confirm-info-fieldset label{
-        width: 25em;
-        margin: 0 auto;
-    }
-    
-    #confirm-info-fieldset input{
-        height: 2.9em;
-        margin: .5em 0 0 0;
-    }
-    
-    #confirm-info-fieldset textarea{
-        width: 10em;
-        min-height: 10em;
-        margin: .5em auto 0 auto;
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    #confirm-info-section input,
+    #confirm-info-section textarea,
+    #confirm-info-section .confirm-info-back-btn,
+    #confirm-info-section .confirm-info-next-btn {
+        transition: none;
     }
 
-    .next-btn{
-        display: block;
-        width: 9.5em;
-        height: 3.5em;
-        margin: 0 auto 2em auto;
+    #confirm-info-section .confirm-info-next-btn:hover {
+        transform: none;
     }
 }

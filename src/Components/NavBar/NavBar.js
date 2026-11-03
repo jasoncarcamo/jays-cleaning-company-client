@@ -1,250 +1,366 @@
+
 import React from "react";
-import "./NavBar.css";
-import "./hamburger.css";
-import {NavLink} from "react-router-dom";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faHandSparkles, faUser, faChevronDown} from "@fortawesome/free-solid-svg-icons";
-import {faFacebookF, faInstagram, faTwitter} from "@fortawesome/free-brands-svg-icons"
+import { NavLink, Link } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+    faHandSparkles,
+    faUser,
+    faChevronDown
+} from "@fortawesome/free-solid-svg-icons";
+import {
+    faFacebookF,
+    faInstagram
+} from "@fortawesome/free-brands-svg-icons";
+
 import UserToken from "../../Services/UserToken/UserToken";
 import UserContext from "../../Context/UserContext/UserContext";
 
-export default class NavBar extends React.Component{
-    constructor(props){
-        super(props);
-        this.state = {
-            screenWidth: window.innerWidth,
-            pageYoffset: window.pageYOffset
-        }
-    }
+import "./NavBar.css";
 
+export default class NavBar extends React.Component {
     static contextType = UserContext;
 
-    componentDidMount(){
-        window.addEventListener("resize", (e)=>{
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            mobileMenuOpen: false,
+            accountMenuOpen: false,
+            headerVisible: true,
+            isScrolled: false
+        };
+
+        this.previousScrollY = 0;
+    }
+
+    componentDidMount() {
+        this.previousScrollY = window.scrollY;
+
+        window.addEventListener("scroll", this.handleScroll, {
+            passive: true
+        });
+
+        window.addEventListener("resize", this.handleResize);
+        document.addEventListener("keydown", this.handleKeyDown);
+        document.addEventListener("pointerdown", this.handleOutsideClick);
+    }
+
+    componentWillUnmount() {
+        window.removeEventListener("scroll", this.handleScroll);
+        window.removeEventListener("resize", this.handleResize);
+        document.removeEventListener("keydown", this.handleKeyDown);
+        document.removeEventListener("pointerdown", this.handleOutsideClick);
+    }
+
+    handleScroll = () => {
+        const currentScrollY = Math.max(0, window.scrollY);
+        const scrollingUp = currentScrollY < this.previousScrollY;
+
+        this.setState((previousState) => ({
+            isScrolled: currentScrollY > 20,
+            headerVisible:
+                previousState.mobileMenuOpen ||
+                previousState.accountMenuOpen ||
+                currentScrollY < 100 ||
+                scrollingUp
+        }));
+
+        this.previousScrollY = currentScrollY;
+    };
+
+    handleResize = () => {
+        if (window.innerWidth > 770) {
             this.setState({
-                screenWidth: window.innerWidth
-            })
-        })
-
-        this.mobileNavBarHandler();
-        this.handleAccountOptions();
-    }
-
-    handleMenuBurger = (e)=>{
-        const navSection = document.querySelector("#nav-bar-second-sect > section");
-        const button = document.getElementById("nav-burger");
-
-        if(this.state.screenWidth > 770){
-            return;
-        };
-
-        button.classList.toggle("is-active");
-
-        if(button.classList.contains("is-active")){
-            navSection.classList.add("display-nav-bar");
-            navSection.classList.remove("hide-nav-bar");
-        } else{
-            navSection.classList.remove("display-nav-bar");
-            navSection.classList.add("hide-nav-bar");
-        };
-    }
-
-    handleAccountOptions = ()=>{
-        const accountSection = document.getElementById("nav-bar-account");
-        const accountOptions = document.getElementById("nav-bar-account-options");
-
-        accountSection.addEventListener("mouseenter", (e)=>{
-            accountOptions.classList.add("show-account-options");
-        });
-
-        accountSection.addEventListener("mouseleave", (e)=>{
-            accountOptions.classList.remove("show-account-options");
-        });
-    }
-
-    mobileNavBarHandler = (e)=>{
-        const header = document.getElementsByTagName("header");
-        const navLinks = document.querySelector("#nav-bar-second-sect > section")
-
-        navLinks.addEventListener("touchmove", (e)=>{
-            e.preventDefault();
-        })
-        
-        let prevYOffset = window.pageYOffset;
-
-        window.addEventListener("scroll", (e)=>{
-            let currentYOffset = window.pageYOffset;
-
-            if(currentYOffset < prevYOffset){
-                header[0].classList.add("show-header");
-                header[0].classList.remove("hide-header");
-            } else{
-                header[0].classList.remove("show-header");
-                header[0].classList.add("hide-header");
-            }
-
-            prevYOffset = currentYOffset;
-        })
-    }
-
-    isLoggedIn = ()=>{
-        if(UserToken.hasToken()){
-            return(
-                <>
-                    <li className="nav-bar-account-opt">
-                        <NavLink 
-                            to="/user"
-                            onClick={this.handleAccountOpt}>My Account</NavLink>
-                    </li>
-                    
-                    <li className="nav-bar-account-opt">
-                        <NavLink 
-                            to="/user/my-bookings"
-                            onClick={this.handleAccountOpt}>My Bookings</NavLink>
-                    </li>
-
-                    <li className="nav-bar-account-opt" style={{
-                        borderTop: ".07em solid lightgrey"
-                    }}
-                    onClick={this.handleLogoff}>
-                        Log off
-                    </li>
-                </>
-            )
-        } else{
-            return (
-                <>
-                    <li className="nav-bar-account-opt">
-                        <NavLink 
-                            to="/login"
-                            onClick={this.handleAccountOpt}>log In</NavLink>
-                    </li>
-
-                    <li className="nav-bar-account-opt">
-                        <NavLink 
-                            to="/signup"
-                            onClick={this.handleAccountOpt}>Sign Up</NavLink>
-                    </li>
-                </>
-            )
+                mobileMenuOpen: false
+            });
         }
-    }
+    };
 
-    handleAccountOpt = ()=>{
-        const accountOptions = document.getElementById("nav-bar-account-options");
-        const navSection = document.querySelector("#nav-bar-second-sect > section");
-        const button = document.getElementById("nav-burger");
+    handleKeyDown = (event) => {
+        if (event.key === "Escape") {
+            this.closeMenus();
+        }
+    };
 
-        accountOptions.classList.remove("show-account-options");
-        
-        if(this.state.screenWidth > 770){
-            return;
-        };
+    handleOutsideClick = (event) => {
+        if (
+            this.navRef &&
+            !this.navRef.contains(event.target)
+        ) {
+            this.closeMenus();
+        }
+    };
 
-        button.classList.toggle("is-active");
+    toggleMobileMenu = () => {
+        this.setState((previousState) => ({
+            mobileMenuOpen: !previousState.mobileMenuOpen,
+            accountMenuOpen: false,
+            headerVisible: true
+        }));
+    };
 
-        navSection.classList.remove("display-nav-bar");
-        navSection.classList.add("hide-nav-bar");
-    }
+    toggleAccountMenu = () => {
+        this.setState((previousState) => ({
+            accountMenuOpen: !previousState.accountMenuOpen,
+            headerVisible: true
+        }));
+    };
 
-    handleLogoff = (e)=>{
+    closeMenus = () => {
+        this.setState({
+            mobileMenuOpen: false,
+            accountMenuOpen: false
+        });
+    };
 
+    handleLogoff = async () => {
         UserToken.deleteToken();
 
-        this.context.refreshUserContext()
-            .then( refreshed =>{
-                this.handleAccountOpt();
+        try {
+            await this.context.refreshUserContext();
 
-                this.props.history.push("/");
-                
-;            });
-    }
+            this.closeMenus();
+            this.props.history.push("/");
+        } catch (error) {
+            console.error("Unable to refresh user context:", error);
+        }
+    };
 
-    toHome = (e)=>{
-        this.props.history.push("/");
-    }
+    renderAccountLinks = () => {
+        if (UserToken.hasToken()) {
+            return (
+                <>
+                    <li>
+                        <NavLink
+                            to="/user"
+                            onClick={this.closeMenus}
+                        >
+                            My Account
+                        </NavLink>
+                    </li>
 
-    render(){
+                    <li>
+                        <NavLink
+                            to="/user/my-bookings"
+                            onClick={this.closeMenus}
+                        >
+                            My Bookings
+                        </NavLink>
+                    </li>
 
-        return(
-            <header>
-                <nav id="nav-bar">
-                    <section id="brand-container">
-                        <section id='nav-bar-icon'>
-                            <FontAwesomeIcon 
-                                icon={faHandSparkles}
-                                onClick={this.toHome}/>
-                        </section>
+                    <li className="nav-account-divider">
+                        <button
+                            type="button"
+                            onClick={this.handleLogoff}
+                        >
+                            Log Out
+                        </button>
+                    </li>
+                </>
+            );
+        }
 
-                        <section 
-                            id="nav-bar-header"
-                            onClick={this.toHome}>
-                            <h1>Jay's Cleaning Company</h1>
-                            <p>HOME CLEANING PROFESSIONALS</p>
-                        </section>
-                    </section>
-                    
-                    <button id="nav-burger" className="hamburger hamburger--collapse" type="button" onClick={this.handleMenuBurger}>
-                        <span className="hamburger-box" >
-                            <span className="hamburger-inner"></span>
+        return (
+            <>
+                <li>
+                    <NavLink
+                        to="/login"
+                        onClick={this.closeMenus}
+                    >
+                        Log In
+                    </NavLink>
+                </li>
+
+                <li>
+                    <NavLink
+                        to="/signup"
+                        onClick={this.closeMenus}
+                    >
+                        Create Account
+                    </NavLink>
+                </li>
+            </>
+        );
+    };
+
+    render() {
+        const {
+            mobileMenuOpen,
+            accountMenuOpen,
+            headerVisible,
+            isScrolled
+        } = this.state;
+
+        const headerClasses = [
+            "site-header",
+            isScrolled ? "site-header--scrolled" : "",
+            headerVisible ? "" : "site-header--hidden"
+        ].filter(Boolean).join(" ");
+
+        return (
+            <header className={headerClasses}>
+                <nav
+                    id="nav-bar"
+                    ref={(element) => {
+                        this.navRef = element;
+                    }}
+                    aria-label="Main navigation"
+                >
+                    <Link
+                        to="/"
+                        id="brand-container"
+                        onClick={this.closeMenus}
+                        aria-label="Jay's Cleaning Company - Home"
+                    >
+                        <span id="nav-bar-icon" aria-hidden="true">
+                            <FontAwesomeIcon icon={faHandSparkles} />
+                        </span>
+
+                        <span id="nav-bar-header">
+                            <span className="nav-brand-name">
+                                Jay's Cleaning Company
+                            </span>
+
+                            <span className="nav-brand-tagline">
+                                HOME CLEANING PROFESSIONALS
+                            </span>
+                        </span>
+                    </Link>
+
+                    <button
+                        id="nav-burger"
+                        className={
+                            `nav-menu-toggle ${mobileMenuOpen ? "is-active" : ""}`
+                        }
+                        type="button"
+                        onClick={this.toggleMobileMenu}
+                        aria-label={
+                            mobileMenuOpen
+                                ? "Close navigation menu"
+                                : "Open navigation menu"
+                        }
+                        aria-expanded={mobileMenuOpen}
+                        aria-controls="nav-bar-second-sect"
+                    >
+                        <span className="nav-menu-toggle-lines" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
                         </span>
                     </button>
 
-                    <section id="nav-bar-second-sect">
-
-                        <section>
+                    <div
+                        id="nav-bar-second-sect"
+                        className={
+                            mobileMenuOpen
+                                ? "nav-bar-second-sect--open"
+                                : ""
+                        }
+                    >
+                        <div className="nav-bar-main-content">
                             <ul id="nav-links">
                                 <li>
-                                    <NavLink to="/" onClick={this.handleMenuBurger}>Home</NavLink>
+                                    <NavLink
+                                        exact
+                                        to="/"
+                                        activeClassName="nav-link--active"
+                                        onClick={this.closeMenus}
+                                    >
+                                        Home
+                                    </NavLink>
                                 </li>
 
                                 <li>
-                                    <NavLink to="/book" onClick={this.handleMenuBurger}>Book Online</NavLink>
+                                    <NavLink
+                                        to="/book"
+                                        activeClassName="nav-link--active"
+                                        onClick={this.closeMenus}
+                                    >
+                                        Book Online
+                                    </NavLink>
                                 </li>
 
                                 <li>
-                                    <NavLink to="/about" onClick={this.handleMenuBurger}>About Us</NavLink>
+                                    <NavLink
+                                        to="/about"
+                                        activeClassName="nav-link--active"
+                                        onClick={this.closeMenus}
+                                    >
+                                        About Us
+                                    </NavLink>
                                 </li>
 
                                 <li>
-                                    <NavLink to="/contact" onClick={this.handleMenuBurger}>Contact</NavLink>
+                                    <NavLink
+                                        to="/contact"
+                                        activeClassName="nav-link--active"
+                                        onClick={this.closeMenus}
+                                    >
+                                        Contact
+                                    </NavLink>
                                 </li>
                             </ul>
 
-                            <section id="nav-bar-account">
-                                <section id="nav-bar-user-icon">
-                                    <div>
-                                        <FontAwesomeIcon className="nav-bar-user-icon-profile" icon={faUser}/>
-                                    </div>
+                            <div id="nav-bar-account">
+                                <button
+                                    id="nav-bar-user-icon"
+                                    type="button"
+                                    onClick={this.toggleAccountMenu}
+                                    aria-label="Account options"
+                                    aria-expanded={accountMenuOpen}
+                                    aria-controls="nav-bar-account-options"
+                                >
+                                    <span className="nav-user-avatar">
+                                        <FontAwesomeIcon icon={faUser} />
+                                    </span>
 
-                                    <FontAwesomeIcon className="nav-bar-user-icon-btn" icon={faChevronDown}/>
-                                </section>
-                                
-                                <section id="nav-bar-account-options">
+                                    <span className="nav-account-label">
+                                        Account
+                                    </span>
+
+                                    <FontAwesomeIcon
+                                        icon={faChevronDown}
+                                        className={
+                                            `nav-account-chevron ${accountMenuOpen ? "is-active" : ""}`
+                                        }
+                                    />
+                                </button>
+
+                                <div
+                                    id="nav-bar-account-options"
+                                    className={
+                                        accountMenuOpen
+                                            ? "nav-account-options--open"
+                                            : ""
+                                    }
+                                    hidden={!accountMenuOpen}
+                                >
                                     <ul>
-                                        {this.isLoggedIn()}
+                                        {this.renderAccountLinks()}
                                     </ul>
-                                    
-                                </section>
-                            </section>
-                        </section>
+                                </div>
+                            </div>
+                        </div>
 
-                        <ul id="social-bar">
-                            <li>
-                                <a href="https://facebook.com/Jay'scleaningcompany" target="_blank"><FontAwesomeIcon className="social-bar-icon" icon={faFacebookF}/></a>
-                            </li>
+                        <div className="nav-social-footer">
+                            <span>CONNECT WITH US</span>
 
-                            <li>
-                            <FontAwesomeIcon className="social-bar-icon" icon={faTwitter}/>
-                            </li>
-
-                            <li>
-                            <FontAwesomeIcon className="social-bar-icon" icon={faInstagram}/>
-                            </li>
-                        </ul>
-                    </section>
+                            <ul id="social-bar">
+                                <li>
+                                    <a
+                                        href="https://facebook.com/Jay'scleaningcompany"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Visit our Facebook page"
+                                    >
+                                        <FontAwesomeIcon icon={faFacebookF} />
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </nav>
             </header>
-        )
+        );
     }
 }

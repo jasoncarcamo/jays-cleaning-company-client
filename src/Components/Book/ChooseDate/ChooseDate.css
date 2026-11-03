@@ -1,140 +1,469 @@
-#choose-date-section{
-    min-height: 20em;
+
+/* =========================================
+   JAY'S CLEANING COMPANY
+   CHOOSE DATE & TIME
+========================================= */
+
+#choose-date-section {
+    width: 100%;
+    color: #111111;
+    font-family: "DM Sans", Arial, sans-serif;
 }
 
-#choose-date-section > section h3{
-    font-size: 2.2em;
-    margin: 2em 0;
+#choose-date-section *,
+#choose-date-section *::before,
+#choose-date-section *::after {
+    box-sizing: border-box;
 }
 
-#choose-date-section > section p{
+/* HEADER */
+
+.choose-date-header {
+    margin-bottom: 35px;
+}
+
+.choose-date-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: #975768;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+}
+
+#choose-date-title {
+    margin: 0 0 12px;
+    color: #111111;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.choose-date-header > p {
+    margin: 0;
+    color: #6b6262;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+/* LAYOUT */
+
+.choose-date-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: start;
+    gap: 32px;
+}
+
+.choose-date-calendar-section,
+.choose-date-details-section {
+    min-width: 0;
+}
+
+.choose-date-calendar-section h3,
+.choose-date-time-section h3 {
+    margin: 0 0 18px;
+    color: #111111;
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+/* CALENDAR WRAPPER */
+
+.choose-date-calendar-wrapper {
+    width: 100%;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #eee4e4;
+    border-radius: 12px;
+}
+
+/* REACT CALENDAR */
+
+#choose-date-section .react-calendar {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: #111111;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+/* NAVIGATION */
+
+#choose-date-section .react-calendar__navigation {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    margin-bottom: 14px;
+}
+
+#choose-date-section .react-calendar__navigation button {
+    min-width: 36px;
+    padding: 8px;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    color: #111111;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#choose-date-section .react-calendar__navigation button:hover:not(:disabled) {
+    background: #fceaea;
+}
+
+#choose-date-section .react-calendar__navigation button:disabled {
+    color: #b9b0b0;
+    cursor: not-allowed;
+}
+
+/* WEEKDAY LABELS */
+
+#choose-date-section .react-calendar__month-view__weekdays {
+    margin-bottom: 10px;
+    color: #776d6d;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+#choose-date-section .react-calendar__month-view__weekdays__weekday {
+    padding: 10px 2px;
     text-align: center;
-    font-size: 1.1em;
-    margin: 1.5em auto -.3em auto;
 }
 
-.react-calendar__navigation__label{
-    font-size: 1em;
+#choose-date-section .react-calendar__month-view__weekdays abbr {
+    text-decoration: none;
+    cursor: default;
 }
 
-.calendar{
-    width: 100% !important;
-    padding: 5em 0 0 0 !important;
+/* DATE TILES */
+
+#choose-date-section .react-calendar__tile {
+    min-height: 46px;
+    padding: 10px 3px;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    color: #222222;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
 }
 
-.calendar-tile{
-    border: .04em solid lightgrey !important;
-    padding: 1.5em 0em !important;
+#choose-date-section .react-calendar__tile:hover:not(:disabled) {
+    background: #fff0f0;
 }
 
-.react-time-picker__clock{
-    display: none !important;
+#choose-date-section .react-calendar__tile--now {
+    background: #faf3f3;
 }
 
-.react-calendar__tile--now {
-    background: rgb(95, 95, 95) !important;
-    color: white;
+#choose-date-section .react-calendar__tile--active,
+#choose-date-section .react-calendar__tile--active:hover,
+#choose-date-section .react-calendar__tile--active:focus {
+    background: #f6cece;
+    border-color: #edb5b5;
+    color: #111111;
+    font-weight: 800;
 }
 
-.react-calendar__tile--active:hover, .react-calendar__tile--active:focus {
-    background: #1087ff !important;
+#choose-date-section .react-calendar__tile:disabled {
+    background: transparent;
+    color: #c7bebe;
+    cursor: not-allowed;
 }
 
-.react-time-picker{
-    display: flex !important;
-    height: 3em;
-    border: none;
-    margin: 0 auto 4em auto;
-    padding: 0 !important;
-    width: 11em !important;
+/* TIME SECTION */
+
+.choose-date-time-section {
+    padding: 22px;
+    background: #faf8f8;
+    border: 1px solid #eee4e4;
+    border-radius: 12px;
 }
 
-.react-time-picker__wrapper{
-    padding: 0 2em !important;
-    width: 11em !important;
+.choose-date-time-section h3 {
+    margin-bottom: 10px;
 }
 
-.react-time-picker *{
-    border: none !important;
+.choose-date-time-section > p {
+    margin: 0 0 20px;
+    color: #6b6262;
+    font-size: 0.82rem;
+    line-height: 1.7;
 }
 
-.react-time-picker input{
-    font-size: 1.5em;
+.choose-date-time-wrapper {
+    width: 100%;
 }
 
-.react-time-picker__inputGroup__hour{
-    font-size: 1em;
-    margin: 0  !important;
+/* REACT TIME PICKER */
+
+#choose-date-section .react-time-picker {
+    width: 100%;
+    max-width: 100%;
 }
 
-.react-time-picker__button{
-    display: none !important;
+#choose-date-section .react-time-picker__wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border: 1px solid #ded6d6;
+    border-radius: 8px;
 }
 
-.next-btn{
-    display: none;
-    margin: 0 auto;
-    height: 2em;
-    font-size: 1em;
-    background-color: skyblue;
-    border: none;
-    color: white;
+#choose-date-section .react-time-picker__wrapper:focus-within {
+    border-color: #b35f75;
+    box-shadow: 0 0 0 3px rgba(246, 206, 206, 0.45);
 }
 
-@media screen and (max-width: 1300px){
-    #choose-date-section{
+#choose-date-section .react-time-picker__inputGroup {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    color: #111111;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+#choose-date-section .react-time-picker__inputGroup__input {
+    min-width: 0;
+    padding: 3px 1px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: #111111;
+    font-size: 0.9rem;
+    font-weight: 700;
+    outline: none;
+}
+
+#choose-date-section .react-time-picker__inputGroup__input:focus {
+    background: #fceaea;
+    box-shadow: none;
+}
+
+#choose-date-section .react-time-picker__inputGroup__divider {
+    color: #111111;
+}
+
+/* SUMMARY */
+
+.choose-date-summary {
+    margin-top: 20px;
+    padding: 22px;
+    background: #fff6f6;
+    border: 1px solid #f0dada;
+    border-radius: 12px;
+}
+
+.choose-date-summary-label {
+    display: block;
+    margin-bottom: 20px;
+    color: #975768;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+.choose-date-summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.choose-date-summary-item:last-child {
+    margin-bottom: 0;
+}
+
+.choose-date-summary-item > span {
+    color: #7c7070;
+    font-size: 0.75rem;
+}
+
+.choose-date-summary-item > strong {
+    color: #111111;
+    font-size: 0.86rem;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* ERROR */
+
+.choose-date-error {
+    margin-top: 22px;
+    padding: 13px 16px;
+    background: #fff1f1;
+    border: 1px solid #e9baba;
+    border-radius: 8px;
+    color: #812d3b;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+/* ACTIONS */
+
+.choose-date-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 32px;
+    padding-top: 25px;
+    border-top: 1px solid #eee4e4;
+}
+
+#choose-date-section .next-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-width: 180px;
+    min-height: 52px;
+    padding: 13px 24px;
+    background: #111111;
+    border: 1px solid #111111;
+    border-radius: 8px;
+    color: #ffffff;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+#choose-date-section .next-btn:hover:not(:disabled) {
+    background: #333333;
+    transform: translateY(-2px);
+}
+
+#choose-date-section .next-btn:disabled {
+    background: #b9b0b0;
+    border-color: #b9b0b0;
+    cursor: not-allowed;
+}
+
+#choose-date-section .next-btn span {
+    font-size: 1.15rem;
+}
+
+/* ACCESSIBILITY */
+
+#choose-date-section button:focus-visible {
+    outline: 3px solid #b35f75;
+    outline-offset: 3px;
+}
+
+/* TABLET */
+
+@media screen and (max-width: 850px) {
+    .choose-date-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
     }
-    
-    #choose-date-section > section h3{
-        font-size: 2.2em;
-        padding-left: 1em;
+
+    .choose-date-details-section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 20px;
     }
 
-    .react-calendar__navigation__label{
-        font-size: 1em;
+    .choose-date-summary {
+        margin-top: 0;
     }
-    
-    .calendar{
-        width: 100% !important;
-        padding: 5em 0 0 0 !important;
-    }
-    
-    .calendar-tile{
-        border: .04em solid lightgrey !important;
-        padding: 1.5em 0em !important;
-    }
-    
-    .react-time-picker__clock{
-        display: none !important;
-    }
-    
-    .react-calendar__tile--now {
-        background: rgb(95, 95, 95) !important;
-        color: white;
-    }
-    
-    .react-calendar__tile--active:enabled:hover, .react-calendar__tile--active:enabled:focus {
-        background: #1087ff !important;
-    }
-    
-    .react-time-picker{
-        width: 20em !important;
-        height: 3em;
-        margin: 0 auto 5em auto!important;   
-    }
-    
-    .react-time-picker input{
-        font-size: 1.5em;
-    }
-    
-    .react-time-picker__inputGroup__hour{
-        font-size: 1em;
-        margin-left: 33.5% !important;
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 600px) {
+    .choose-date-header {
+        margin-bottom: 25px;
     }
 
-    .next-btn{
-        display: block;
-        width: 90% !important;
-        margin: -1em auto 2em auto;
+    #choose-date-title {
+        font-size: 1.8rem;
+    }
+
+    .choose-date-header > p {
+        font-size: 0.85rem;
+    }
+
+    .choose-date-calendar-wrapper {
+        padding: 10px;
+    }
+
+    #choose-date-section .react-calendar__navigation {
+        margin-bottom: 8px;
+    }
+
+    #choose-date-section .react-calendar__tile {
+        min-height: 42px;
+        padding: 8px 2px;
+        font-size: 0.78rem;
+    }
+
+    .choose-date-details-section {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .choose-date-time-section,
+    .choose-date-summary {
+        padding: 18px;
+    }
+
+    .choose-date-actions {
+        margin-top: 25px;
+        padding-top: 22px;
+    }
+
+    #choose-date-section .next-btn {
+        width: 100%;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media screen and (max-width: 380px) {
+    .choose-date-calendar-wrapper {
+        padding: 5px;
+    }
+
+    #choose-date-section .react-calendar__tile {
+        min-height: 38px;
+        padding: 6px 1px;
+        font-size: 0.72rem;
+    }
+
+    #choose-date-section .react-calendar__navigation button {
+        min-width: 30px;
+        font-size: 0.85rem;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    #choose-date-section .react-calendar__tile,
+    #choose-date-section .next-btn {
+        transition: none;
+    }
+
+    #choose-date-section .next-btn:hover {
+        transform: none;
     }
 }

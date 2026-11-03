@@ -1,123 +1,257 @@
-import React from "react";
-import "./LogIn.css";
-import {NavLink} from "react-router-dom";
-import UserToken from '../../Services/UserToken/UserToken';
-import UserContext from "../../Context/UserContext/UserContext";
 
-export default class LogIn extends React.Component{
-    constructor(props){
+import React from "react";
+import { NavLink } from "react-router-dom";
+import UserToken from "../../Services/UserToken/UserToken";
+import UserContext from "../../Context/UserContext/UserContext";
+import "./LogIn.css";
+
+export default class LogIn extends React.Component {
+    static contextType = UserContext;
+
+    constructor(props) {
         super(props);
+
         this.state = {
             email: "",
             password: "",
             loading: false,
-            error: "'"
+            error: "",
+            showPassword: false
+        };
+    }
+
+    componentDidMount() {
+        if (UserToken.hasToken()) {
+            this.props.history.replace("/user");
         }
     }
 
-    static contextType = UserContext;
+    handleInput = (event) => {
+        const { name, value } = event.target;
 
-    componentDidMount(){
-        if(UserToken.hasToken()){
-            this.props.history.push("/user");
+        this.setState({
+            [name]: value,
+            error: ""
+        });
+    };
+
+    togglePasswordVisibility = () => {
+        this.setState((previousState) => ({
+            showPassword: !previousState.showPassword
+        }));
+    };
+
+    handleLogIn = async (event) => {
+        event.preventDefault();
+
+        if (this.state.loading) {
+            return;
         }
-    }
 
-    handleInput = (e)=>{
+        const email = this.state.email.trim();
+        const password = this.state.password;
+
+        if (!email || !password) {
+            this.setState({
+                error: "Please enter your email address and password."
+            });
+
+            return;
+        }
+
         this.setState({
-            [e.target.name]: e.target.value
-        });
-    }
-
-    handleLogIn = (e)=>{
-        e.preventDefault();
-
-        this.setState({
-            loading: true
+            loading: true,
+            error: ""
         });
 
-        fetch("https://vast-atoll-11346.herokuapp.com/api/login", {
-            method: "POST",
-            headers: {
-                'content-type': "application/json",
-            },
-            body: JSON.stringify({
-                email: this.state.email,
-                password: this.state.password
-            })
-        })
-            .then( res => {
-                if(!res.ok){
+        try {
+            const response = await fetch(
+                "https://vast-atoll-11346.herokuapp.com/api/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email,
+                        password
+                    })
+                }
+            );
 
-                    return res.json().then( e => Promise.reject(e));
-                };
+            const responseData = await response.json();
 
-                return res.json();
-            })
-            .then( resData => {
+            if (!response.ok) {
+                throw new Error(
+                    responseData.error ||
+                    "Unable to log in. Please check your credentials."
+                );
+            }
 
-                UserToken.saveToken(resData.token);
+            if (!responseData.token) {
+                throw new Error("The server did not return an authentication token.");
+            }
 
-                this.context.refreshUserContext()
-                    .then( refreshed => {
+            UserToken.saveToken(responseData.token);
 
-                        this.setState({
-                            email: "",
-                            password: "",
-                            error: ""
-                        });
+            await this.context.refreshUserContext();
 
-                        this.props.history.push("/user/my-bookings");
-                    });
-                
-            })
-            .catch( err => this.setState({
-                error: err.error,
-                loading: false
-            }))
-    }
+            this.setState({
+                email: "",
+                password: "",
+                loading: false,
+                error: ""
+            });
 
-    render(){
-        return(
-            <section id="login-section">
+            this.props.history.replace("/user/my-bookings");
+        } catch (error) {
+            this.setState({
+                loading: false,
+                error: error.message || "Something went wrong. Please try again."
+            });
+        }
+    };
 
-                <h3>Log In</h3>
-                <p>New to this site? <NavLink to="/signup">Sign up</NavLink></p>
-                <form 
-                    id="login-form"
-                    onSubmit={this.handleLogIn}>
-                    <fieldset id="login-fieldset">
-                        
-                        <div>
-                            <input 
-                                id="login-email" 
-                                type="email" 
-                                placeholder="Email" 
-                                name="email" 
-                                value={this.state.email}
-                                onChange={this.handleInput}
-                                required/>
-                            <label htmlFor="login-email">Email</label>
+    render() {
+        const {
+            email,
+            password,
+            loading,
+            error,
+            showPassword
+        } = this.state;
+
+        return (
+            <main id="login-section">
+                <div className="login-container">
+                    <div className="login-card">
+                        <div className="login-header">
+                            <span className="login-eyebrow">
+                                JAY'S CLEANING COMPANY
+                            </span>
+
+                            <h1 id="login-title">
+                                Welcome Back
+                            </h1>
+
+                            <p className="login-description">
+                                Log in to manage your cleaning appointments,
+                                view your bookings, and stay connected with us.
+                            </p>
                         </div>
 
-                        <div>
-                            <input 
-                                id="login-password" 
-                                type="password" 
-                                placeholder="Password" 
-                                name="password" 
-                                value={this.state.password}
-                                onChange={this.handleInput}
-                                required/>
-                            <label htmlFor="login-password">Password</label>
+                        <form
+                            id="login-form"
+                            onSubmit={this.handleLogIn}
+                            aria-labelledby="login-title"
+                        >
+                            <fieldset
+                                id="login-fieldset"
+                                disabled={loading}
+                            >
+                                <legend className="login-visually-hidden">
+                                    Account login
+                                </legend>
+
+                                <div className="login-form-group">
+                                    <label htmlFor="login-email">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        id="login-email"
+                                        type="email"
+                                        name="email"
+                                        placeholder="Enter your email address"
+                                        autoComplete="email"
+                                        value={email}
+                                        onChange={this.handleInput}
+                                        required
+                                    />
+                                </div>
+
+                                <div className="login-form-group">
+                                    <label htmlFor="login-password">
+                                        Password
+                                    </label>
+
+                                    <div className="login-password-wrapper">
+                                        <input
+                                            id="login-password"
+                                            type={showPassword ? "text" : "password"}
+                                            name="password"
+                                            placeholder="Enter your password"
+                                            autoComplete="current-password"
+                                            value={password}
+                                            onChange={this.handleInput}
+                                            required
+                                        />
+
+                                        <button
+                                            type="button"
+                                            className="login-password-toggle"
+                                            onClick={this.togglePasswordVisibility}
+                                            aria-label={
+                                                showPassword
+                                                    ? "Hide password"
+                                                    : "Show password"
+                                            }
+                                            aria-pressed={showPassword}
+                                        >
+                                            {showPassword ? "Hide" : "Show"}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {error && (
+                                    <div
+                                        className="login-error"
+                                        role="alert"
+                                    >
+                                        <span aria-hidden="true">!</span>
+                                        <p>{error}</p>
+                                    </div>
+                                )}
+
+                                <button
+                                    id="login-submit"
+                                    type="submit"
+                                    disabled={loading}
+                                >
+                                    {loading ? (
+                                        <>
+                                            <span
+                                                className="login-spinner"
+                                                aria-hidden="true"
+                                            ></span>
+                                            Signing In...
+                                        </>
+                                    ) : (
+                                        <>
+                                            Log In
+                                            <span aria-hidden="true">→</span>
+                                        </>
+                                    )}
+                                </button>
+                            </fieldset>
+                        </form>
+
+                        <div className="login-signup">
+                            <p>
+                                New to Jay's Cleaning Company?
+                            </p>
+
+                            <NavLink to="/signup">
+                                Create an Account
+                            </NavLink>
                         </div>
+                    </div>
 
-                        <p>{this.state.error ? this.state.error : ""}</p>
-
-                        {this.state.loading ? <p>Loading...</p> : <button id="login-submit" type="submit">Log In</button>}
-                    </fieldset>
-                </form>
-            </section>
-        )
+                    <p className="login-bottom-note">
+                        A cleaner home starts with a little care.
+                    </p>
+                </div>
+            </main>
+        );
     }
 }

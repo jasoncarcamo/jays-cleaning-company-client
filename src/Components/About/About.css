@@ -1,53 +1,458 @@
-#about-section{
-    margin:0;
+
+/* =========================================
+   JAY'S CLEANING COMPANY - ABOUT
+========================================= */
+
+#about-section {
+    width: 100%;
+    min-height: 100vh;
     padding: 0;
-    min-height: 72vh;
+    background: #ffffff;
+    color: #222222;
+    font-family: "DM Sans", Arial, sans-serif;
+    box-sizing: border-box;
 }
 
-#about-section h3{
-    font-size: 2.2em;
+#about-section *,
+#about-section *::before,
+#about-section *::after {
+    box-sizing: border-box;
+}
+
+.about-container {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.about-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 430px;
+    padding: 90px 24px;
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(246, 206, 206, 0.45),
+            transparent 42%
+        ),
+        linear-gradient(135deg, #ffffff 0%, #fff4f4 100%);
     text-align: center;
-    margin-top: 10%;
 }
 
-#about-section h4{
-    width: 25%;
-    font-size: 1.1em;
-    margin: -1.5em auto 3.4em auto;
+.about-eyebrow,
+.about-section-label {
+    display: block;
+    color: #975768;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.about-eyebrow {
+    margin-bottom: 22px;
+}
+
+#about-title {
+    max-width: 850px;
+    margin: 0;
+    color: #111111;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2.5rem, 5.5vw, 4.6rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+#about-title span {
+    color: #a45f70;
+}
+
+.about-hero-description {
+    max-width: 610px;
+    margin: 25px auto 0;
+    color: #625b5b;
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.about-hero-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 35px;
+    color: #b66f80;
+}
+
+.about-hero-divider span:first-child,
+.about-hero-divider span:last-child {
+    width: 55px;
+    height: 1px;
+    background: #e9bcbc;
+}
+
+/* =========================================
+   OUR STORY
+========================================= */
+
+.about-story {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 80px;
+    width: min(100% - 48px, 1180px);
+    margin: 0 auto;
+    padding: 110px 0;
+}
+
+.about-story-heading {
+    min-width: 0;
+}
+
+.about-story-heading .about-section-label {
+    margin-bottom: 20px;
+}
+
+#about-story-title {
+    max-width: 470px;
+    margin: 0;
+    color: #111111;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2rem, 3.4vw, 3.1rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+}
+
+#about-story-title span {
+    color: #a45f70;
+}
+
+.about-story-content {
+    min-width: 0;
+}
+
+.about-story-content p {
+    margin: 0 0 22px;
+    color: #666060;
+    font-size: 0.95rem;
+    line-height: 1.95;
+}
+
+.about-story-content p:last-child {
+    margin-bottom: 0;
+}
+
+.about-story-content .about-story-lead {
+    color: #252020;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.75;
+}
+
+/* =========================================
+   VALUES
+========================================= */
+
+.about-values {
+    padding: 100px 24px 110px;
+    background: #faf7f7;
+}
+
+.about-values-heading {
+    max-width: 680px;
+    margin: 0 auto 55px;
     text-align: center;
 }
 
-#about-section p{
-    width: 70%;
-    margin: 1em auto;
-    font-size: .88em;
+.about-values-heading .about-section-label {
+    margin-bottom: 18px;
+}
+
+#about-values-title {
+    margin: 0 0 18px;
+    color: #111111;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2rem, 3.5vw, 3.1rem);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.about-values-heading > p {
+    margin: 0;
+    color: #6b6262;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.about-value-card {
+    min-width: 0;
+    padding: 38px 32px;
+    background: #ffffff;
+    border: 1px solid #eee4e4;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.035);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.about-value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.07);
+}
+
+.about-value-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 28px;
+    background: #f6cece;
+    border-radius: 12px;
+    color: #111111;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.about-value-card h3 {
+    margin: 0 0 15px;
+    color: #111111;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.about-value-card p {
+    margin: 0;
+    color: #6b6262;
+    font-size: 0.88rem;
+    line-height: 1.85;
+}
+
+/* =========================================
+   CLOSING CTA
+========================================= */
+
+.about-closing {
+    padding: 105px 24px;
+    background: #111111;
+    color: #ffffff;
+}
+
+.about-closing-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 740px;
+    margin: 0 auto;
     text-align: center;
 }
 
-@media screen and (max-width: 1300px){
-    #about-section{
-        margin:0;
-        padding: 0;
-        min-height: 72vh;
+.about-closing .about-section-label {
+    margin-bottom: 20px;
+    color: #f6cece;
+}
+
+#about-closing-title {
+    margin: 0 0 22px;
+    color: #ffffff;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2.1rem, 4vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.about-closing-content > p {
+    max-width: 570px;
+    margin: 0 0 35px;
+    color: #d7cece;
+    font-size: 0.95rem;
+    line-height: 1.85;
+}
+
+.about-book-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 52px;
+    padding: 14px 27px;
+    background: #f6cece;
+    border: 1px solid #f6cece;
+    border-radius: 8px;
+    color: #111111;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.about-book-button:hover {
+    background: #f0baba;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(246, 206, 206, 0.15);
+}
+
+.about-book-button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+.about-book-button span {
+    font-size: 1.2rem;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (max-width: 900px) {
+    .about-story {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 80px 0;
     }
-    
-    #about-section h3{
-        font-size: 2.2em;
-        text-align: center;
-        margin-top: 12.5%;
+
+    .about-story-heading {
+        max-width: 650px;
     }
-    
-    #about-section h4{
-        width: 50%;
-        font-size: 1.1em;
-        margin: -1.5em auto 3.4em auto;
-        text-align: center;
+
+    .about-values {
+        padding: 80px 24px;
     }
-    
-    #about-section p{
-        width: 70%;
-        margin: 1em auto;
-        font-size: .88em;
-        text-align: center;
+
+    .about-values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-value-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 600px) {
+    .about-hero {
+        min-height: 350px;
+        padding: 70px 20px;
+    }
+
+    .about-eyebrow,
+    .about-section-label {
+        font-size: 0.63rem;
+    }
+
+    #about-title {
+        font-size: clamp(2.15rem, 9vw, 3rem);
+    }
+
+    .about-hero-description {
+        margin-top: 20px;
+        font-size: 0.88rem;
+        line-height: 1.8;
+    }
+
+    .about-story {
+        width: min(100% - 40px, 1180px);
+        gap: 25px;
+        padding: 65px 0;
+    }
+
+    #about-story-title {
+        font-size: 2.1rem;
+    }
+
+    .about-story-content .about-story-lead {
+        font-size: 1rem;
+    }
+
+    .about-story-content p {
+        font-size: 0.88rem;
+        line-height: 1.85;
+    }
+
+    .about-values {
+        padding: 70px 20px;
+    }
+
+    .about-values-heading {
+        margin-bottom: 35px;
+    }
+
+    #about-values-title {
+        font-size: 2rem;
+    }
+
+    .about-values-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .about-value-card,
+    .about-value-card:last-child {
+        grid-column: auto;
+    }
+
+    .about-value-card {
+        padding: 30px 25px;
+    }
+
+    .about-closing {
+        padding: 75px 20px;
+    }
+
+    #about-closing-title {
+        font-size: 2.2rem;
+    }
+
+    .about-closing-content > p {
+        font-size: 0.88rem;
+    }
+
+    .about-book-button {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .about-value-card,
+    .about-book-button {
+        transition: none;
+    }
+
+    .about-value-card:hover,
+    .about-book-button:hover {
+        transform: none;
     }
 }

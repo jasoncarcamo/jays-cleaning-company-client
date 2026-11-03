@@ -1,25 +1,351 @@
-#book-section{
+
+/* =========================================
+   JAY'S CLEANING COMPANY - BOOKING
+========================================= */
+
+#book-section {
+    width: 100%;
+    min-height: 100vh;
+    padding: 70px 24px 90px;
+    background:
+        radial-gradient(
+            circle at 95% 5%,
+            rgba(246, 206, 206, 0.32),
+            transparent 32%
+        ),
+        #faf8f8;
+    color: #111111;
+    font-family: "DM Sans", Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+#book-section *,
+#book-section *::before,
+#book-section *::after {
+    box-sizing: border-box;
+}
+
+.book-page-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.book-page-header {
+    max-width: 690px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.book-page-eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #8b5360;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+#book-page-title {
+    margin: 0 0 18px;
+    color: #111111;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+#book-page-title span {
+    color: #a45f70;
+}
+
+.book-page-header > p {
+    max-width: 550px;
+    margin: 0 auto;
+    color: #686060;
+    font-size: 0.95rem;
+    line-height: 1.85;
+}
+
+/* =========================================
+   PROGRESS INDICATOR
+========================================= */
+
+.book-progress-container {
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.book-progress {
+    width: 100%;
+}
+
+.book-progress-list {
     display: grid;
-    grid-template: 1fr / 2fr 1fr;
-    padding: 0 4em;
-    min-height: 90vh;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-#book-section > section{
-    margin: 0 1em;
+.book-progress-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    text-align: center;
 }
 
-@media screen and (max-width: 1300px){
-    #book-section{
-        display: grid;
-        grid-template: auto auto / 1fr;
-        padding: 0;
-        margin: 0;
-        max-width: 100%;
-        min-height: 90vh;
+.book-progress-item:not(:last-child)::after {
+    position: absolute;
+    top: 21px;
+    left: calc(50% + 30px);
+    width: calc(100% - 60px);
+    height: 2px;
+    background: #e5dcdc;
+    content: "";
+}
+
+.book-progress-item--completed:not(:last-child)::after {
+    background: #d9a4ad;
+}
+
+.book-progress-number {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: #ffffff;
+    border: 2px solid #e5dcdc;
+    border-radius: 50%;
+    color: #777070;
+    font-size: 0.9rem;
+    font-weight: 800;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.book-progress-item--active .book-progress-number {
+    background: #111111;
+    border-color: #111111;
+    color: #ffffff;
+    box-shadow: 0 0 0 5px rgba(246, 206, 206, 0.6);
+}
+
+.book-progress-item--completed .book-progress-number {
+    background: #f6cece;
+    border-color: #f6cece;
+    color: #111111;
+}
+
+.book-progress-label {
+    color: #807777;
+    font-size: 0.79rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.book-progress-item--active .book-progress-label,
+.book-progress-item--completed .book-progress-label {
+    color: #111111;
+    font-weight: 800;
+}
+
+/* =========================================
+   BOOKING CONTENT
+========================================= */
+
+.book-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.book-step-panel,
+.book-summary-panel,
+.book-success-panel {
+    width: 100%;
+    min-width: 0;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #eee4e4;
+    border-radius: 16px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.045);
+}
+
+.book-success-panel {
+    padding: 45px 35px;
+    border-top: 4px solid #f6cece;
+}
+
+/* =========================================
+   FORM CONSISTENCY
+========================================= */
+
+#book-section input,
+#book-section select,
+#book-section textarea {
+    max-width: 100%;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+#book-section input:focus-visible,
+#book-section select:focus-visible,
+#book-section textarea:focus-visible,
+#book-section button:focus-visible,
+#book-section a:focus-visible {
+    outline: 3px solid #b35f75;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   BOTTOM NOTE
+========================================= */
+
+.book-page-note {
+    margin: 35px 0 0;
+    color: #847777;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (max-width: 768px) {
+    #book-section {
+        padding: 55px 20px 75px;
     }
-    
-    #book-section > section{
-        margin: 0;
+
+    .book-page-header {
+        margin-bottom: 35px;
+    }
+
+    .book-progress-container {
+        margin-bottom: 35px;
+    }
+
+    .book-step-panel,
+    .book-summary-panel,
+    .book-success-panel {
+        padding: 28px 24px;
+        border-radius: 12px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 600px) {
+    #book-section {
+        padding: 40px 15px 65px;
+    }
+
+    .book-page-header {
+        margin-bottom: 32px;
+    }
+
+    .book-page-eyebrow {
+        font-size: 0.62rem;
+    }
+
+    #book-page-title {
+        font-size: clamp(2.1rem, 9vw, 2.8rem);
+    }
+
+    .book-page-header > p {
+        font-size: 0.87rem;
+        line-height: 1.8;
+    }
+
+    .book-progress-container {
+        margin-bottom: 30px;
+    }
+
+    .book-progress-number {
+        width: 38px;
+        height: 38px;
+        font-size: 0.82rem;
+    }
+
+    .book-progress-item {
+        gap: 10px;
+    }
+
+    .book-progress-item:not(:last-child)::after {
+        top: 18px;
+        left: calc(50% + 25px);
+        width: calc(100% - 50px);
+    }
+
+    .book-progress-label {
+        font-size: 0.68rem;
+    }
+
+    .book-content {
+        gap: 16px;
+    }
+
+    .book-step-panel,
+    .book-summary-panel,
+    .book-success-panel {
+        padding: 22px 17px;
+        border-radius: 10px;
+    }
+
+    .book-page-note {
+        margin-top: 28px;
+        font-size: 0.82rem;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 380px) {
+    #book-section {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .book-step-panel,
+    .book-summary-panel,
+    .book-success-panel {
+        padding: 18px 13px;
+    }
+
+    .book-progress-label {
+        font-size: 0.62rem;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .book-progress-number {
+        transition: none;
     }
 }

@@ -1,3 +1,4 @@
+
 import React from "react";
 import "./Book.css";
 import BookSteps from "./BookSteps/BooksSteps";
@@ -5,11 +6,13 @@ import ChooseDate from "./ChooseDate/ChooseDate";
 import ConfirmInfo from "./ConfirmInfo/ConfirmInfo";
 import BookedSuccess from "./BookedSuccess/BookedSuccess";
 import UserBookingsContext from "../../Context/UserBookingsContext/UserBookingsContext";
-import UserToken from "../../Services/UserToken/UserToken";
 
-export default class Book extends React.Component{
-    constructor(props){
+export default class Book extends React.Component {
+    static contextType = UserBookingsContext;
+
+    constructor(props) {
         super(props);
+
         this.state = {
             info: {
                 date: new Date(),
@@ -23,55 +26,44 @@ export default class Book extends React.Component{
             },
             chooseDate: true,
             confirmInfo: false,
-            screenWidth: window.innerWidth,
             success: false
-        }
+        };
     }
 
-    static contextType = UserBookingsContext;
-
-    componentDidMount(){
-        window.addEventListener("resize", (e)=>{
-            this.setState({
-                screenWidth: window.innerWidth
-            });
-        });
-    }
-
-    setInfo = (info)=>{
+    setInfo = (info) => {
         this.setState({
             info
         });
-    }
+    };
 
     setContactInfo = (contactInfo) => {
         this.setState({
             contactInfo
         });
-    }
+    };
 
-    handleNextStep = ()=>{
+    handleNextStep = () => {
         this.setState({
-            confirmInfo: true,
-            chooseDate: false
+            chooseDate: false,
+            confirmInfo: true
         });
-    }
+    };
 
-    handleBackStep = ()=>{
+    handleBackStep = () => {
         this.setState({
-            confirmInfo: false,
-            chooseDate: true
+            chooseDate: true,
+            confirmInfo: false
         });
-    }
+    };
 
-    finalStep = ()=>{
+    finalStep = () => {
         this.setState({
-            confirmInfo: false,
-            chooseData: false
-        })
-    }
+            chooseDate: false,
+            confirmInfo: false
+        });
+    };
 
-    resetInfo = ()=>{
+    resetInfo = () => {
         this.setState({
             info: {
                 date: new Date(),
@@ -84,60 +76,191 @@ export default class Book extends React.Component{
                 message: ""
             },
             chooseDate: true,
-            confirmInfo: false
+            confirmInfo: false,
+            success: false
         });
-    }
+    };
 
-    isSuccessful = (newBooking)=>{
+    isSuccessful = (newBooking) => {
         this.context.completeBooking(newBooking);
 
         this.setState({
+            chooseDate: false,
+            confirmInfo: false,
             success: true
         });
+    };
 
-    }
-
-    isGuestSuccessful = (newBooking)=>{
-
+    isGuestSuccessful = (newBooking) => {
         this.setState({
+            chooseDate: false,
+            confirmInfo: false,
             success: true
         });
+    };
 
-    }
+    handleDone = () => {
+        this.resetInfo();
+    };
 
-    handleDone = ()=>{
-        this.setState({
-            success: false
-        })
-    }
+    renderProgress = () => {
+        const {
+            chooseDate,
+            confirmInfo,
+            success
+        } = this.state;
 
-    render(){
+        const currentStep = success
+            ? 3
+            : chooseDate
+                ? 1
+                : confirmInfo
+                    ? 2
+                    : 3;
+
+        const steps = [
+            {
+                number: 1,
+                label: "Choose Date"
+            },
+            {
+                number: 2,
+                label: "Your Details"
+            },
+            {
+                number: 3,
+                label: "Confirmation"
+            }
+        ];
 
         return (
-            <section id="book-section">
-                {this.state.chooseDate && !this.state.success ? <ChooseDate setInfo={this.setInfo} chooseData={this.state.chooseDate}
-                    confirmInfo={this.state.confirmInfo}
-                    handleNextStep={this.handleNextStep}
-                    handleBackStep={this.handleBackStep}/> : ""}
-                {this.state.confirmInfo && !this.state.success ? <ConfirmInfo chooseData={this.state.chooseDate}
-                    setContactInfo={this.setContactInfo}
-                    confirmInfo={this.state.confirmInfo}
-                    handleNextStep={this.handleNextStep}
-                    handleBackStep={this.handleBackStep}
-                    finalStep={this.finalStep}/> : ""}
+            <nav
+                className="book-progress"
+                aria-label="Booking progress"
+            >
+                <ol className="book-progress-list">
+                    {steps.map((step) => {
+                        const completed = currentStep > step.number;
+                        const active = currentStep === step.number;
 
-                {!this.state.success ? <BookSteps 
-                    info={this.state.info}
-                    contactInfo={this.state.contactInfo}
-                    chooseData={this.state.chooseDate}
-                    confirmInfo={this.state.confirmInfo}
-                    handleNextStep={this.handleNextStep}
-                    handleBackStep={this.handleBackStep}
-                    resetInfo={this.resetInfo}
-                    isSuccessful={this.isSuccessful}
-                    isGuestSuccessful={this.isGuestSuccessful}/> : <BookedSuccess handleDone={this.handleDone}/>}
-                
-            </section>
-        )
+                        const className = [
+                            "book-progress-item",
+                            active ? "book-progress-item--active" : "",
+                            completed ? "book-progress-item--completed" : ""
+                        ].filter(Boolean).join(" ");
+
+                        return (
+                            <li
+                                key={step.number}
+                                className={className}
+                                aria-current={active ? "step" : undefined}
+                            >
+                                <span
+                                    className="book-progress-number"
+                                    aria-hidden="true"
+                                >
+                                    {completed ? "✓" : step.number}
+                                </span>
+
+                                <span className="book-progress-label">
+                                    {step.label}
+                                </span>
+                            </li>
+                        );
+                    })}
+                </ol>
+            </nav>
+        );
+    };
+
+    render() {
+        const {
+            info,
+            contactInfo,
+            chooseDate,
+            confirmInfo,
+            success
+        } = this.state;
+
+        return (
+            <main id="book-section">
+                <div className="book-page-container">
+                    <header className="book-page-header">
+                        <span className="book-page-eyebrow">
+                            JAY'S CLEANING COMPANY
+                        </span>
+
+                        <h1 id="book-page-title">
+                            Book Your <span>Cleaning</span>
+                        </h1>
+
+                        <p>
+                            A fresh, comfortable home is just a few
+                            simple steps away. Choose your preferred
+                            date and let us take care of the rest.
+                        </p>
+                    </header>
+
+                    <div className="book-progress-container">
+                        {this.renderProgress()}
+                    </div>
+
+                    <div className="book-content">
+                        {success ? (
+                            <div className="book-success-panel">
+                                <BookedSuccess
+                                    handleDone={this.handleDone}
+                                />
+                            </div>
+                        ) : (
+                            <>
+                                {chooseDate && (
+                                    <div className="book-step-panel">
+                                        <ChooseDate
+                                            setInfo={this.setInfo}
+                                            chooseData={chooseDate}
+                                            confirmInfo={confirmInfo}
+                                            handleNextStep={this.handleNextStep}
+                                            handleBackStep={this.handleBackStep}
+                                        />
+                                    </div>
+                                )}
+
+                                {confirmInfo && (
+                                    <div className="book-step-panel">
+                                        <ConfirmInfo
+                                            chooseData={chooseDate}
+                                            setContactInfo={this.setContactInfo}
+                                            confirmInfo={confirmInfo}
+                                            handleNextStep={this.handleNextStep}
+                                            handleBackStep={this.handleBackStep}
+                                            finalStep={this.finalStep}
+                                        />
+                                    </div>
+                                )}
+
+                                <div className="book-summary-panel">
+                                    <BookSteps
+                                        info={info}
+                                        contactInfo={contactInfo}
+                                        chooseData={chooseDate}
+                                        confirmInfo={confirmInfo}
+                                        handleNextStep={this.handleNextStep}
+                                        handleBackStep={this.handleBackStep}
+                                        resetInfo={this.resetInfo}
+                                        isSuccessful={this.isSuccessful}
+                                        isGuestSuccessful={this.isGuestSuccessful}
+                                    />
+                                </div>
+                            </>
+                        )}
+                    </div>
+
+                    <p className="book-page-note">
+                        Thoughtful cleaning, personalized for your home.
+                    </p>
+                </div>
+            </main>
+        );
     }
 }
